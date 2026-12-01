@@ -1,0 +1,3 @@
+SortIncludes: Never
+ColumnLimit: 100
+BreakStringLiterals: false

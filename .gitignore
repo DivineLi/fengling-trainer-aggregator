@@ -1,0 +1,9 @@
+/build/
+/dist/
+/.vs/
+/out/
+/config.json
+/trainers_cache/
+*.log
+
+/trainers.json

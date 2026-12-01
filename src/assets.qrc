@@ -1,0 +1,3 @@
+<RCC><qresource prefix="/"><file alias="games.json">../resources/games.json</file><file alias="aliases.json">../resources/aliases.json</file><file alias="main.qss">../resources/main.qss</file><file alias="install.qss">../resources/install.qss</file><file alias="logo.ico">../logo.ico</file><file alias="DISCLAIMER.md">../DISCLAIMER.md</file><file alias="LICENSE">../LICENSE</file><file alias="trainers.json">../resources/empty-library.json</file></qresource></RCC>
+
+

@@ -1,0 +1,14 @@
+#pragma code_page(65001)
+1 ICON "../logo.ico"
+1 VERSIONINFO
+FILEVERSION 1,6,0,0
+PRODUCTVERSION 1,6,0,0
+BEGIN
+ BLOCK "StringFileInfo" BEGIN BLOCK "080404b0" BEGIN
+ VALUE "FileDescription", "风灵月影聚合器\0"
+ VALUE "FileVersion", "1.6.0\0"
+ VALUE "ProductName", "风灵月影聚合器\0"
+ VALUE "ProductVersion", "1.6.0\0"
+ END END
+ BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x804, 1200 END
+END

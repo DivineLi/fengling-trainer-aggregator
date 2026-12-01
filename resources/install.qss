@@ -1,0 +1,17 @@
+* { font-family: "Microsoft YaHei UI"; font-size: 14px; }
+QDialog, QWidget { background-color: #f4f3fa; color: #242136; }
+QLabel#title { color: #251c40; font-size: 22px; font-weight: 700; }
+QLabel#sub { color: #39344b; }
+QLabel#hint, QLabel#note { color: #554e66; font-size: 13px; }
+QTextBrowser, QLineEdit { background-color: white; color: #262238; border: 1px solid #928aa4; border-radius: 7px; padding: 8px; selection-background-color: #62449e; selection-color: white; }
+QLineEdit:focus, QTextBrowser:focus { border-color: #62449e; }
+QCheckBox { color: #2c2639; spacing: 9px; padding: 3px 0; }
+QCheckBox:disabled { color: #645d70; }
+QPushButton { background-color: white; color: #34264a; border: 1px solid #8a809c; border-radius: 7px; padding: 8px 16px; min-width: 82px; }
+QPushButton:hover { background-color: #e9e2f5; }
+QPushButton#primary { background-color: #6342a2; border-color: #6342a2; color: white; font-weight: 600; }
+QPushButton#primary:hover { background-color: #503386; }
+QPushButton:focus { border: 2px solid #513585; padding: 7px 15px; }
+QPushButton:disabled, QPushButton#primary:disabled { background-color: #e4e0eb; border-color: #b8b0c3; color: #60596c; }
+QProgressBar { background-color: #ded8eb; color: #242136; border: 1px solid #978aa9; border-radius: 5px; text-align: center; }
+QProgressBar::chunk { background-color: #ad90df; border-radius: 4px; }

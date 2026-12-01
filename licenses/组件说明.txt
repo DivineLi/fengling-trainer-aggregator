@@ -1,0 +1,6 @@
+本程序动态使用 Qt 6.12.0（桌面界面框架）的开源版本。其库文件可单独替换。
+Qt 版权所有者为 The Qt Company Ltd. 及相应贡献者，相关第三方作品归各自权利人所有。
+本目录附有 Qt 使用的许可证以及该版本的组件及版权清单。对应版本源码可以从以下地址获取。
+https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtbase-everywhere-src-6.12.0.tar.xz
+https://code.qt.io/cgit/qt/qtbase.git/tag/?h=v6.12.0
+微软运行库依微软发布条款提供。项目自己的非商业许可证不改变以上组件的许可条件。

@@ -1,0 +1,93 @@
+
+* { font-family: "Microsoft YaHei UI"; font-size: 13px; color: #e9e4f6; }
+QWidget { background: transparent; color: #e9e4f6; }
+QLabel { color: #e9e4f6; }
+#root { background: #0e0b16; }
+#navbar { background: #130f1f; border-bottom: 1px solid #3a2f52; }
+QPushButton#nav {
+    background: transparent; color: #c3bad9; border: none;
+    padding: 8px 18px; font-size: 14px; border-radius: 8px;
+}
+QPushButton#nav:hover { background: #241b3a; color: #ffffff; }
+QPushButton#nav:checked { background: #33285a; color: #d8ccff; font-weight: 600; }
+QLineEdit#searchbig {
+    background: #1b1530; border: 1px solid #4b3a75; border-radius: 8px;
+    padding: 6px 14px; color: #f5f2ff; font-size: 14px;
+}
+QLineEdit#searchbig:focus { border-color: #8b5cf6; }
+QLineEdit#searchbig::placeholder { color: #a89fbe; }
+QFrame#gcard {
+    background: #1b1530; border: 1px solid #3a2f52; border-radius: 10px;
+}
+QFrame#gcard:hover { border-color: #6d43d9; }
+QLabel#gname { color: #f5f2ff; font-size: 13px; font-weight: 600; }
+QLabel#gtitle { color: #f5f2ff; font-size: 19px; font-weight: 700; }
+QLabel#hint { color: #c3bad9; font-size: 13px; }
+QLabel#crumb { color: #c4b5fd; font-size: 13px; }
+QPushButton#gbtn {
+    background: #6d43d9; color: #ffffff; border: none; border-radius: 8px;
+    font-size: 13px; font-weight: 600;
+}
+QPushButton#gbtn:hover { background: #7c52e8; }
+QPushButton#gbtn2 {
+    background: #241b3a; color: #d8ccff; border: 1px solid #6d43d9; border-radius: 8px;
+    font-size: 13px; font-weight: 600;
+}
+QPushButton#gbtn2:hover { background: #33285a; }
+QPushButton#gdel {
+    background: #241b3a; color: #c3bad9; border: 1px solid #4b3a75;
+    border-radius: 8px; font-size: 12px;
+}
+QPushButton#gdel:hover { color: #ff8b9c; border-color: #ff6b81; }
+QPushButton#page {
+    background: #1b1530; color: #cfc7e2; border: 1px solid #3a2f52;
+    border-radius: 6px; padding: 3px 12px; font-size: 13px; min-width: 28px;
+}
+QPushButton#page:hover { background: #241b3a; color: #ffffff; }
+QPushButton#page:disabled { color: #8b82a6; border-color: #2a2142; }
+QPushButton#pagecur {
+    background: #6d43d9; color: #ffffff; border: 1px solid #6d43d9;
+    border-radius: 6px; padding: 3px 12px; font-size: 13px; min-width: 28px;
+}
+QLabel#pageellipsis { color: #a99fc4; font-size: 14px; }
+QPushButton#primary {
+    background: #6d43d9; color: #ffffff; border: none; border-radius: 8px;
+    padding: 8px 18px; font-size: 13px; font-weight: 600;
+}
+QPushButton#primary:hover { background: #7c52e8; }
+QPushButton#ghost {
+    background: #1b1530; color: #d8d0e8; border: 1px solid #4b3a75;
+    border-radius: 8px; padding: 8px 16px; font-size: 13px;
+}
+QPushButton#ghost:hover { background: #241b3a; color: #ffffff; }
+QPushButton#link { background: transparent; color: #c4b5fd; border: none; font-size: 13px; }
+QTextBrowser {
+    background: #181227; border: 1px solid #4b3a75; color: #e9e4f6;
+    border-radius: 8px; font-size: 13px; padding: 8px;
+    selection-background-color: #6d43d9; selection-color: #ffffff;
+}
+QDialog, QMessageBox { background: #181227; color: #f5f2ff; border: 1px solid #4b3a75; }
+QMessageBox QLabel { color: #f5f2ff; font-size: 13px; }
+QMessageBox QPushButton {
+    background: #241b3a; color: #f5f2ff; border: 1px solid #6d43d9;
+    border-radius: 6px; padding: 6px 16px; min-width: 72px; font-size: 13px;
+}
+QMessageBox QPushButton:hover { background: #33285a; }
+QPushButton#winbtn {
+    background: transparent; color: #c3bad9; border: none;
+    border-radius: 4px; font-size: 16px;
+}
+QPushButton#winbtn:hover { background: #241b3a; color: #ffffff; }
+QPushButton#winclose {
+    background: transparent; color: #c3bad9; border: none;
+    border-radius: 4px; font-size: 16px;
+}
+QPushButton#winclose:hover { background: #e81123; color: #ffffff; }
+QLabel#toast {
+    background: #241b3a; color: #ffffff; border: 1px solid #8b5cf6;
+    border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 600;
+}
+
+QLabel#transferLabel { color: #f1eaff; font-weight: 600; }
+QProgressBar#transferBar { background: #493d60; border: 0; border-radius: 2px; }
+QProgressBar#transferBar::chunk { background: #b59aff; border-radius: 2px; }
