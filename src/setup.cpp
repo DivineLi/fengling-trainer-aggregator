@@ -252,7 +252,7 @@ private:
     const auto scroll = license->verticalScrollBar();
     if (scroll->maximum() > 0 && scroll->value() == scroll->maximum())
       reachedLicenseEnd = true;
-    // 滚动范围暂为零时，须核实全文确实已在当前视口内显示。
+    // 布局完成前滚动范围也可能是零，勾选前还要检查正文高度。
     const auto height = license->document()->size().height();
     const bool fits = scroll->maximum() == 0 && height > 0 && height <= license->viewport()->height();
     agree->setEnabled(reachedLicenseEnd || fits);
@@ -350,7 +350,7 @@ private:
         writeFile(db, QJsonDocument(data).toJson());
       }
     }
-    // 仅移除旧版本附带的图片，保留用户自定义的同名文件。
+    // 核对旧图标的大小和摘要，避免误删用户的同名图片。
     const auto oldLogo = at(target, "logo.png");
     if (QFileInfo(oldLogo).size() == 1706950) {
       checkTreePath(target, "logo.png");

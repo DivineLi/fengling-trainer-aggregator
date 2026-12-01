@@ -1,6 +1,4 @@
-// The same native stub packs a release during the build and opens the embedded
-// files on the user's PC. It only needs the compression API shipped with
-// Windows.
+// 安装包由本程序和追加在文件末尾的压缩数据组成。
 #include <windows.h>
 #include <algorithm>
 #include <compressapi.h>

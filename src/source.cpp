@@ -5,7 +5,7 @@ namespace {
 using Regex = QRegularExpression;
 QString text(QString s) { return s.remove(Regex("<[^>]+>")).simplified(); }
 QString match(const QString &s, const QString &pat) { return Regex(pat).match(s).captured(1); }
-// SequenceMatcher's longest contiguous block, recursively split on each side.
+// 以最长公共子串为界，分别统计两侧还能匹配多少字符。
 int matches(QStringView a, QStringView b) {
   int n = 0, ai = 0, bi = 0;
   QVector<int> lengths(b.size() + 1);
@@ -67,7 +67,7 @@ QByteArray fetch(QNetworkAccessManager &net, const QUrl &url, int timeout, QIODe
     if (!progress || (!force && cadence.isValid() && cadence.elapsed() < 80))
       return;
     auto length = reply->header(QNetworkRequest::ContentLengthHeader);
-    // Compressed wire length is not the number of decoded bytes written to disk.
+    // 自动解压后，响应头里的压缩大小不能用来算下载百分比。
     auto total = length.isValid() && !reply->attribute(QNetworkRequest::OriginalContentLengthAttribute).isValid()
                      ? length.toLongLong() : -1;
     progress(count, total >= count ? total : -1);
@@ -247,8 +247,7 @@ QString installPackage(const Entry &e, const QString &file, const QString &dest)
   for (auto &rel : extracted) {
     auto p = at(dest, rel);
     QDir().mkpath(QFileInfo(p).absolutePath());
-    // Stage and destination are on the same volume. Publish the validated file
-    // without reading it back into memory or exposing a partially written file.
+    // 临时文件和目标在同一卷，校验通过后一次替换。
     const auto src = QDir::toNativeSeparators(at(stage.path(), rel)).toStdWString();
     const auto dst = QDir::toNativeSeparators(p).toStdWString();
     if (!MoveFileExW(src.c_str(), dst.c_str(), MOVEFILE_REPLACE_EXISTING))

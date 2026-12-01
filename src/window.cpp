@@ -224,7 +224,7 @@ class Window : public QMainWindow {
   Library library;
   bool offline, autoHidden = false;
   QNetworkAccessManager network;
-  QCache<QString, QPixmap> images{32 * 1024}; // 缓存上限按千字节计。
+  QCache<QString, QPixmap> images{32 * 1024}; // 封面缓存，单位为千字节。
   QHash<QString, QList<QPointer<Cover>>> pending;
   QHash<int, Transfer> downloads;
   QSet<int> launching;

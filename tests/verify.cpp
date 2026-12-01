@@ -127,7 +127,6 @@ void checkDownloads(const QString &out) {
   qint64 progress = 0;
   e = downloadEntry(e, d.path(), [&](auto n, auto) { progress = n; });
   ensure(progress == bytes.size() && configured(e), "本地完整下载");
-  // A direct download replaces an existing file only after transfer completes.
   const auto archive = bytes;
   bytes = QByteArray("MZ") + QByteArray(12000, 'x');
   Entry direct{{"id", "direct"}, {"catalog_url", QString("http://127.0.0.1:%1/sample.exe").arg(server.serverPort())}};
@@ -149,7 +148,6 @@ void checkDownloads(const QString &out) {
   e["path"] = at(d.path(), "legacy.exe");
   ensure(prepareExecutable(e).endsWith("mod.exe"), "旧版伪装扩展名压缩包");
 }
-// Exercise real worker downloads and the visible card while running off-screen.
 void checkCardProgress(bool known, const QString &out) {
   QTemporaryDir data;
   QTcpServer server;

@@ -135,7 +135,7 @@ Library::Library(QString base) : dir(base) {
       b["win_h"] = e["win_h"];
     }
   }
-  // Capture the filesystem state once so the comparator stays stable.
+  // 排序期间始终使用同一份安装状态，避免文件变动影响比较结果。
   QSet<QString> ready;
   for (auto &e : entries)
     if (configured(e))
