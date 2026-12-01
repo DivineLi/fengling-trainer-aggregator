@@ -4,7 +4,7 @@
 
 ## 下载与安装
 
-前往 [1.6.0 版本发布页](https://github.com/DivineLi/fengling-trainer-aggregator/releases/tag/v1.6.0)，在附件中下载 `Fengling-Trainer-1.6.0.exe`，双击运行即可选择安装位置。桌面和开始菜单快捷方式可按需勾选。
+前往 [版本发布页](https://github.com/DivineLi/fengling-trainer-aggregator/releases/latest)，在附件中下载以 `.exe` 结尾的安装包，双击运行即可选择安装位置。桌面和开始菜单快捷方式可按需勾选。
 
 ## 源码
 

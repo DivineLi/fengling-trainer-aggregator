@@ -1,5 +1,6 @@
 #include <windows.h>
 #include "widgets.h"
+#include "modhub_version.h"
 #include <QtConcurrent/QtConcurrentRun>
 #include <windowsx.h>
 namespace {
@@ -121,10 +122,8 @@ void about(QWidget *p) {
   line->setStyleSheet("background:#2a2142;");
   v->addWidget(line);
   v->addWidget(styled("关于", section));
-  v->addWidget(styled(appName + " v1.6.0　·　框架开源（PolyForm Noncommercial "
-                                "1.0."
-                                "0）\n本软件只负责下载、启动第三方修改器，不注"
-                                "入、不修改游戏内存，不收集本机数据。",
+  v->addWidget(styled(appName + " v" MODHUB_VERSION_TEXT "　·　框架开源（PolyForm Noncommercial 1.0.0）\n"
+                                "本软件只负责下载、启动第三方修改器，不注入、不修改游戏内存，不收集本机数据。",
                       body, true));
   v->addStretch(1);
   auto bottom = new QHBoxLayout;

@@ -1,14 +1,15 @@
 #pragma code_page(65001)
+#include "modhub_version.h"
 1 ICON "../logo.ico"
 1 VERSIONINFO
-FILEVERSION 1,6,0,0
-PRODUCTVERSION 1,6,0,0
+FILEVERSION MODHUB_VERSION_PARTS
+PRODUCTVERSION MODHUB_VERSION_PARTS
 BEGIN
  BLOCK "StringFileInfo" BEGIN BLOCK "080404b0" BEGIN
  VALUE "FileDescription", "风灵月影聚合器\0"
- VALUE "FileVersion", "1.6.0\0"
+ VALUE "FileVersion", MODHUB_VERSION_TEXT
  VALUE "ProductName", "风灵月影聚合器\0"
- VALUE "ProductVersion", "1.6.0\0"
+ VALUE "ProductVersion", MODHUB_VERSION_TEXT
  END END
  BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x804, 1200 END
 END

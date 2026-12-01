@@ -1,3 +1,4 @@
+#include "modhub_version.h"
 #include <windows.h>
 #include "../src/widgets.h"
 #include <iostream>
@@ -138,6 +139,9 @@ int main(int argc, char **argv) {
   if (argc != 3)
     return 2;
   QString error;
+  QSettings installation("HKEY_CURRENT_USER\\Software\\ModHub-Migration-Verification-" +
+                        QString::number(GetCurrentProcessId()),
+                    QSettings::NativeFormat);
   try {
     auto args = app.arguments();
     auto out = args[1], setup = args[2];
@@ -148,6 +152,8 @@ int main(int argc, char **argv) {
     const auto desktopLink = at(d.path(), "Desktop/test.lnk");
     const auto menuLink = at(d.path(), "Programs/ModHub/test.lnk");
     wizard(out, target, setup, true, false, false);
+    require(installation.value("DisplayVersion").toString() == MODHUB_VERSION_TEXT,
+            "系统安装记录中的版本与当前版本一致");
     auto main = at(target, appName + ".exe");
     require(readFile(main) == readFile(at(rootDir(), appName + ".exe")) &&
                 QFile::exists(at(target, "uninstaller.exe")),
@@ -191,10 +197,7 @@ int main(int argc, char **argv) {
   } catch (const QString &s) {
     error = s;
   }
-  QSettings cleanup("HKEY_CURRENT_USER\\Software\\ModHub-Migration-Verification-" +
-                        QString::number(GetCurrentProcessId()),
-                    QSettings::NativeFormat);
-  cleanup.remove("");
+  installation.remove("");
   if (!error.isEmpty()) {
     std::cerr << error.toUtf8().constData() << '\n';
     return 1;

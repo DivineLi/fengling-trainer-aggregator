@@ -1,5 +1,6 @@
 #include <windows.h>
 #include "widgets.h"
+#include "modhub_version.h"
 #include <shlobj.h>
 #include <shobjidl.h>
 namespace {
@@ -112,7 +113,7 @@ void validateTarget(const QString &s) {
 void registerInstall(const QString &dir, qint64 bytes) {
   QSettings reg(uninstallKey, QSettings::NativeFormat);
   reg.setValue("DisplayName", appName);
-  reg.setValue("DisplayVersion", "1.6.0");
+  reg.setValue("DisplayVersion", MODHUB_VERSION_TEXT);
   reg.setValue("Publisher", appName + " 项目");
   reg.setValue("InstallLocation", QDir::toNativeSeparators(dir));
   reg.setValue("UninstallString",
@@ -125,7 +126,9 @@ void registerInstall(const QString &dir, qint64 bytes) {
   if (reg.status() != QSettings::NoError)
     throw QString("写入卸载信息失败");
 }
-class Wizard : public QDialog {
+class InstallWizard : public QDialog {
+  enum Page { Welcome, License, Destination, Shortcuts, Installing, Complete };
+
   QStackedWidget *stack = new QStackedWidget;
   QCheckBox *agree, *desktop, *start, *launch;
   QTextBrowser *license;
@@ -138,7 +141,7 @@ class Wizard : public QDialog {
   bool reachedLicenseEnd = false;
 
 public:
-  Wizard(QString src) : bundle(src) {
+  explicit InstallWizard(const QString &bundlePath) : bundle(bundlePath) {
     setWindowTitle("安装 " + appName);
     setWindowFlag(Qt::FramelessWindowHint);
     resize(640, 520);
@@ -146,12 +149,12 @@ public:
     auto root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
     root->addWidget(stack, 1);
-    auto page = [&](int top, int bottom, int gap) {
+    auto addPage = [&](Page id, int top, int bottom, int gap) {
       auto p = new QWidget;
-      stack->addWidget(p);
+      stack->insertWidget(id, p);
       return column(p, 40, top, 40, bottom, gap);
     };
-    auto v = page(48, 20, 18);
+    auto v = addPage(Welcome, 48, 20, 18);
     auto icon = label("");
     icon->setPixmap(
         windowIcon().pixmap(QSize(72, 72), devicePixelRatioF()));
@@ -163,7 +166,7 @@ public:
     sub->setWordWrap(true);
     v->addWidget(sub);
     v->addStretch(1);
-    v = page(30, 16, 12);
+    v = addPage(License, 30, 16, 12);
     v->addWidget(label("版权与使用声明", "title"));
     license = new QTextBrowser;
     license->setOpenExternalLinks(true);
@@ -175,8 +178,8 @@ public:
     auto scroll = license->verticalScrollBar();
     connect(scroll, &QScrollBar::valueChanged, this, [this] { checkScroll(); });
     connect(scroll, &QScrollBar::rangeChanged, this, [this] { checkScroll(); }, Qt::QueuedConnection);
-    connect(agree, &QCheckBox::toggled, this, [this] { navigation(); });
-    v = page(30, 16, 12);
+    connect(agree, &QCheckBox::toggled, this, [this] { updateNavigation(); });
+    v = addPage(Destination, 30, 16, 12);
     v->addWidget(label("选择安装位置", "title"));
     auto row = new QHBoxLayout;
     auto previous =
@@ -196,14 +199,14 @@ public:
     hint->setWordWrap(true);
     v->addWidget(hint);
     v->addStretch(1);
-    v = page(30, 16, 12);
+    v = addPage(Shortcuts, 30, 16, 12);
     v->addWidget(label("创建快捷方式", "title"));
     desktop = new QCheckBox("在桌面创建快捷方式");
     start = new QCheckBox("在开始菜单创建快捷方式");
     for (auto c : {desktop, start})
       v->addWidget(c);
     v->addStretch(1);
-    v = page(40, 16, 16);
+    v = addPage(Installing, 40, 16, 16);
     v->addWidget(label("正在安装", "title"));
     status = label("准备安装…", "sub");
     v->addWidget(status);
@@ -211,7 +214,7 @@ public:
     progress->setRange(0, 100);
     v->addWidget(progress);
     v->addStretch(1);
-    v = page(48, 16, 16);
+    v = addPage(Complete, 48, 16, 16);
     v->addWidget(label("安装完成", "title"));
     auto done = label(appName + " 已安装到所选目录。", "sub");
     done->setWordWrap(true);
@@ -231,14 +234,14 @@ public:
     connect(cancel, &QPushButton::clicked, this, &QDialog::reject);
     connect(back, &QPushButton::clicked, this, [this] {
       stack->setCurrentIndex(stack->currentIndex() - 1);
-      navigation();
+      updateNavigation();
     });
     connect(next, &QPushButton::clicked, this, [this] { advance(); });
     connect(stack, &QStackedWidget::currentChanged, this, [this](int index) {
-      if (index == 1)
+      if (index == License)
         checkScroll();
     });
-    navigation();
+    updateNavigation();
   }
   void reject() override {
     if (!busy)
@@ -247,7 +250,7 @@ public:
 
 private:
   void checkScroll() {
-    if (stack->currentIndex() != 1 || !license->isVisible() || license->document()->isEmpty())
+    if (stack->currentIndex() != License || !license->isVisible() || license->document()->isEmpty())
       return;
     const auto scroll = license->verticalScrollBar();
     if (scroll->maximum() > 0 && scroll->value() == scroll->maximum())
@@ -257,22 +260,27 @@ private:
     const bool fits = scroll->maximum() == 0 && height > 0 && height <= license->viewport()->height();
     agree->setEnabled(reachedLicenseEnd || fits);
   }
-  void navigation() {
-    int i = stack->currentIndex();
-    back->setVisible(i > 0 && i < 4);
-    next->setText(i == 5 ? "完成" : i == 3 ? "安装" : i == 4 ? "正在安装…" : "下一步");
-    next->setEnabled(!busy && (i != 1 || (agree->isEnabled() && agree->isChecked())));
-    cancel->setVisible(i < 4);
+  void updateNavigation() {
+    const int page = stack->currentIndex();
+    back->setVisible(page > Welcome && page < Installing);
+    cancel->setVisible(page < Installing);
+    switch (page) {
+    case Shortcuts:  next->setText("安装"); break;
+    case Installing: next->setText("正在安装…"); break;
+    case Complete:   next->setText("完成"); break;
+    default:         next->setText("下一步"); break;
+    }
+    next->setEnabled(!busy && (page != License || (agree->isEnabled() && agree->isChecked())));
   }
   void advance() {
-    int i = stack->currentIndex();
-    if (i == 5) {
+    const int page = stack->currentIndex();
+    if (page == Complete) {
       if (launch->isChecked())
         QProcess::startDetached(at(target, exeName()), {}, target);
       accept();
       return;
     }
-    if (i == 2) {
+    if (page == Destination) {
       target = QDir::fromNativeSeparators(directory->text().trimmed());
       if (target.isEmpty())
         target = defaultDir();
@@ -284,26 +292,26 @@ private:
         return;
       }
     }
-    if (i == 3) {
-      stack->setCurrentIndex(4);
+    if (page == Shortcuts) {
+      stack->setCurrentIndex(Installing);
       progress->setValue(0);
       busy = true;
-      navigation();
+      updateNavigation();
       try {
         install();
       } catch (const QString &s) {
         busy = false;
-        stack->setCurrentIndex(3);
-        navigation();
+        stack->setCurrentIndex(Shortcuts);
+        updateNavigation();
         QMessageBox::warning(this, "安装失败", s);
         return;
       }
       busy = false;
-      stack->setCurrentIndex(5);
+      stack->setCurrentIndex(Complete);
     } else {
-      stack->setCurrentIndex(i + 1);
+      stack->setCurrentIndex(page + 1);
     }
-    navigation();
+    updateNavigation();
   }
   void showProgress(const QString &s, int n) {
     status->setText(s);
@@ -494,8 +502,8 @@ int setupUi(bool uninstall, const QString &bundle) {
   if (uninstall)
     ret = uninstallDialog(bundle);
   else {
-    Wizard w(bundle);
-    w.exec();
+    InstallWizard wizard(bundle);
+    wizard.exec();
   }
   if (SUCCEEDED(hr))
     CoUninitialize();
